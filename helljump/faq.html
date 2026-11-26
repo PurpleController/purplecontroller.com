@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="./images/HellJumpIcon.png" type="image/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Frequently asked questions about Hell Jump, the hellish platformer by Purple Controller.">
+    <title>Hell Jump FAQ</title>
+    <style>
+        :root {
+            --primary: #ffda0b;
+            --primary-dark: #e6c400;
+            --dark: #1e293b;
+            --darker: #0f172a;
+            --light: #f8fafc;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            background-color: var(--darker);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* ── HEADER ── */
+        header {
+            background: rgba(15, 23, 42, 0.94);
+            color: white;
+            padding: 0.75rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+            backdrop-filter: blur(14px);
+        }
+
+        nav,
+        #mobile-nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .logo-link,
+        #mobile-nav a,
+        .social-icons a,
+        .hamburger-btn,
+        .nav-close {
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .logo-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 10px 6px 6px;
+            font-weight: 700;
+        }
+
+        .logo-link img {
+            width: 34px;
+            height: 34px;
+            margin-right: 0 !important;
+            border-radius: 8px;
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.14);
+        }
+
+        .logo-link:hover,
+        .logo-link:focus-visible {
+            background: rgba(255,255,255,0.08);
+        }
+
+        #mobile-nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 40px;
+            padding: 8px 12px;
+            font-weight: 650;
+        }
+
+        #mobile-nav a:hover,
+        #mobile-nav a:focus-visible,
+        #mobile-nav a[aria-current="page"] {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .nav-divider {
+            width: 1px;
+            height: 24px;
+            margin: 0 6px;
+            background: rgba(255,255,255,0.22);
+        }
+
+        .social-icons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            opacity: 0.9;
+        }
+
+        .social-icons a:hover,
+        .social-icons a:focus-visible {
+            background: rgba(255,255,255,0.1);
+            opacity: 1;
+            transform: translateY(-1px);
+        }
+
+        .social-icons svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .hamburger-btn {
+            display: none;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.14);
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            padding: 6px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .hamburger-btn:hover,
+        .hamburger-btn:focus-visible,
+        .nav-close:hover,
+        .nav-close:focus-visible {
+            background: rgba(255,255,255,0.12);
+        }
+
+        .hamburger-btn:focus-visible,
+        .nav-close:focus-visible,
+        #mobile-nav a:focus-visible,
+        .social-icons a:focus-visible,
+        .logo-link:focus-visible {
+            outline: 2px solid rgba(255,255,255,0.55);
+            outline-offset: 3px;
+        }
+
+        .hamburger-btn span {
+            display: block;
+            width: 24px;
+            height: 2.5px;
+            background: currentColor;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+            border-radius: 999px;
+        }
+
+        .hamburger-btn.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .hamburger-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-btn.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .nav-close {
+            display: none;
+            align-self: flex-end;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.14);
+            cursor: pointer;
+            width: 42px;
+            height: 42px;
+            font-size: 28px;
+            line-height: 1;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 45vh;
+            padding: 70px 5%;
+            text-align: center;
+            background: linear-gradient(160deg, #1a0000 0%, #3d0000 50%, #1e293b 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 120px;
+            background: linear-gradient(to top, var(--darker), transparent);
+        }
+
+        .hero img.game-icon {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 16px;
+            filter: drop-shadow(0 0 20px rgba(255,218,11,0.5));
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            letter-spacing: 0.05em;
+            color: var(--primary);
+            text-shadow: 0 0 30px rgba(255,218,11,0.4);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 620px;
+            margin: 1rem auto 0;
+            color: #cbd5e1;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* ── BUTTONS ── */
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: #1a0000;
+            padding: 12px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,218,11,0.1);
+            transform: translateY(-1px);
+        }
+
+        /* ── SECTIONS ── */
+        section {
+            padding: 60px 5%;
+            scroll-margin-top: 76px; /* keep anchor targets clear of the sticky header */
+        }
+
+        section:nth-child(even) {
+            background: #1a1a2e;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+            letter-spacing: 0.04em;
+        }
+
+        p { color: #cbd5e1; }
+
+        .section-intro {
+            margin-top: 0;
+            max-width: 700px;
+        }
+
+        /* ── CATEGORY JUMP LINKS ── */
+        .quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 24px auto 0;
+            justify-content: center;
+        }
+
+        .quick-links a {
+            display: inline-block;
+            padding: 8px 14px;
+            border: 1px solid rgba(255,218,11,0.5);
+            border-radius: 999px;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 650;
+        }
+
+        .quick-links a:hover,
+        .quick-links a:focus-visible {
+            background: rgba(255,218,11,0.12);
+        }
+
+        /* ── FAQ ITEMS ── */
+        .faq-list {
+            display: grid;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        details.faq-item {
+            background: #2d2d44;
+            border: 1px solid #3d3d5c;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        details.faq-item[open] {
+            border-color: rgba(255,218,11,0.55);
+        }
+
+        details.faq-item summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 20px;
+            color: var(--light);
+            font-weight: 650;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        details.faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.faq-item summary:hover {
+            background: rgba(255,255,255,0.04);
+        }
+
+        details.faq-item summary:focus-visible {
+            background: rgba(255,255,255,0.04);
+            outline: 2px solid var(--primary);
+            outline-offset: -2px;
+        }
+
+        details.faq-item summary::after {
+            content: '+';
+            flex-shrink: 0;
+            color: var(--primary);
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+
+        details.faq-item[open] summary::after {
+            content: '\2212';
+        }
+
+        .faq-answer {
+            padding: 0 20px 18px;
+            border-top: 1px solid #3d3d5c;
+        }
+
+        .faq-answer p {
+            margin: 14px 0 0;
+        }
+
+        .faq-answer ul {
+            margin: 12px 0 0;
+            padding-left: 20px;
+        }
+
+        .faq-answer li {
+            margin-bottom: 6px;
+        }
+
+        .faq-answer a {
+            color: var(--primary);
+        }
+
+        .faq-answer code {
+            background: rgba(0,0,0,0.35);
+            border: 1px solid #3d3d5c;
+            border-radius: 4px;
+            padding: 1px 6px;
+            font-size: 0.9em;
+            overflow-wrap: anywhere;
+        }
+
+        /* ── STILL STUCK ── */
+        .help-card {
+            background: #2d2d44;
+            border-left: 3px solid var(--primary);
+            border-radius: 0 8px 8px 0;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .help-card .btn {
+            margin: 8px 6px 0;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: var(--dark);
+            color: #64748b;
+            margin-top: 0;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* ── MOBILE ── */
+        @media (max-width: 640px) {
+            header {
+                padding: 0.4rem 4%;
+                gap: 12px;
+                min-height: 64px;
+                height: auto;
+            }
+
+            .hamburger-btn {
+                display: flex;
+                margin-left: auto;
+                width: 56px;
+                height: 56px;
+                padding: 8px;
+                flex-shrink: 0;
+            }
+
+            .nav-close {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                margin: 6px 4% 4px auto;
+            }
+
+            #mobile-nav {
+                display: none;
+                position: fixed;
+                top: 64px;
+                left: 0;
+                right: 0;
+                height: auto;
+                max-height: 60vh;
+                overflow-y: auto;
+                flex-direction: column;
+                background: rgba(15, 23, 42, 0.98);
+                z-index: 999;
+                border-bottom-left-radius: 12px;
+                border-bottom-right-radius: 12px;
+                transform: translateY(-8px);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.2s ease, transform 0.2s ease;
+            }
+
+            #mobile-nav.active {
+                display: flex;
+                opacity: 1;
+                transform: translateY(0);
+                pointer-events: auto;
+            }
+
+            #mobile-nav a {
+                border-radius: 0;
+                display: flex;
+                font-size: 0.95rem;
+                justify-content: space-between;
+                min-height: 56px;
+                padding: 14px 4%;
+                width: 100%;
+                word-break: break-word;
+                overflow-wrap: break-word;
+            }
+
+            #mobile-nav .social-icons {
+                gap: 10px;
+                padding: 14px 4% 0;
+            }
+
+            #mobile-nav .social-icons a {
+                border-radius: 8px;
+                min-height: 48px;
+                padding: 0;
+                width: 48px;
+            }
+
+            .nav-divider { display: none; }
+
+            .hero {
+                padding: 40px 4% 30px;
+                width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+                word-break: break-word;
+                overflow-wrap: break-word;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+            }
+
+            h2 { font-size: 1.6rem; }
+            section { padding: 36px 4%; }
+            details.faq-item summary { padding: 14px 16px; }
+            .faq-answer { padding: 0 16px 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="https://purplecontroller.80hdnet.work/" class="logo-link" aria-label="Go to main page">
+                <img src="./images/Purple controller.png" alt="Purple Controller logo" width="32" height="32">
+                <strong>Purple Controller</strong>
+            </a>
+        </div>
+        <button type="button" class="hamburger-btn" onclick="toggleMobileMenu()" aria-label="Toggle menu" aria-controls="mobile-nav" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="mobile-nav" aria-label="Main navigation">
+            <button type="button" class="nav-close" onclick="toggleMobileMenu()" aria-label="Close menu">×</button>
+            <a href="index.html">Hell Jump</a>
+            <a href="faq.html" aria-current="page">FAQ</a>
+            <a href="../helljumpprivacypolicy.html">Privacy Policy</a>
+            <div class="nav-divider"></div>
+            <div class="social-icons">
+                <a href="https://github.com/PurpleController" target="_blank" rel="noopener" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                </a>
+                <a href="https://x.com/PurplController" target="_blank" rel="noopener" aria-label="X (Twitter)">
+                    <svg viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+                </a>
+                <a href="https://youtube.com/@PurpleControllerGames" target="_blank" rel="noopener" aria-label="YouTube">
+                    <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <div class="hero">
+        <img src="./images/HellJumpIcon.png" alt="Hell Jump icon" class="game-icon">
+        <h1>Hell Jump FAQ</h1>
+        <p>Answers to the questions we get asked most about Hell Jump, the hellish platformer.</p>
+        <nav class="quick-links" aria-label="FAQ topics">
+            <a href="#general">General</a>
+            <a href="#gameplay">Gameplay</a>
+            <a href="#downloads">Downloads</a>
+            <a href="#technical">Technical &amp; privacy</a>
+        </nav>
+    </div>
+
+    <!-- GENERAL -->
+    <section id="general">
+        <div class="container">
+            <h2>General</h2>
+            <p class="section-intro">The basics about the game and its story.</p>
+            <div class="faq-list">
+
+                <details class="faq-item">
+                    <summary>What is Hell Jump?</summary>
+                    <div class="faq-answer">
+                        <p>Hell Jump is a hellish platformer by Purple Controller. You play as Red Cube, who has to jump, dash and survive his way out of Hell.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>What's the story?</summary>
+                    <div class="faq-answer">
+                        <p>Red Cube is innocent, but Hell took the red cube by mistake — it was the guilty Orange Cube who was supposed to be dragged down. Now Red Cube must find an exit, from the scorching pits of The Hell, through the crushing depths of Deep Hell, to the mysterious Lost Hell.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Is Hell Jump free?</summary>
+                    <div class="faq-answer">
+                        <p>The browser demo is free to play here, on Newgrounds and on GX.games. The full game is free on itch.io and Game Jolt, and we intend to keep it that way — the Microsoft Store listing is priced at $1.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>What languages does the game support?</summary>
+                    <div class="faq-answer">
+                        <p>English, Czech, German and Spanish.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Is there an easter egg?</summary>
+                    <div class="faq-answer">
+                        <p>Yes — wait one minute in the main menu and something will happen. There are more hidden around the game too.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can I join the dev team?</summary>
+                    <div class="faq-answer">
+                        <p>We're not interested in hiring anyone right now. Even if we were, Hell Jump is a student project made in our free time, so it wouldn't be a paid position.</p>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- GAMEPLAY -->
+    <section id="gameplay">
+        <div class="container">
+            <h2>Gameplay</h2>
+            <p class="section-intro">Modes, levels and controls.</p>
+            <div class="faq-list">
+
+                <details class="faq-item">
+                    <summary>What are "no death runs"?</summary>
+                    <div class="faq-answer">
+                        <p>No death runs were added in v1.1.0 as a way to challenge yourself to clear levels without dying. They unlock once you complete a chapter normally and sit alongside the regular mode, so you don't have to use them.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Are there bonus levels?</summary>
+                    <div class="faq-answer">
+                        <p>Yes. Bonus levels arrived in v1.1.0, with more in v1.1.1, v1.1.2 and v1.1.3. You unlock them by redeeming codes that we sometimes post on our social media.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Does Hell Jump support controllers?</summary>
+                    <div class="faq-answer">
+                        <p>Yes, sort of. Controller support was improved in v1.1.1, but it isn't complete yet.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can I unlock all levels?</summary>
+                    <div class="faq-answer">
+                        <p>The "unlock all levels" option was moved to developer settings in v1.1.1. If it's missing from the regular settings menu, that's intentional — look in developer settings instead. (Not recommended if you're a casual player.)</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Does the game track statistics or achievements?</summary>
+                    <div class="faq-answer">
+                        <p>Yes. Statistics and five new achievements were added in v1.1.0, along with the ability to carry over jumps and deaths from older versions.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Why is Chapter 4 listed as "Coming Soon"?</summary>
+                    <div class="faq-answer">
+                        <p>Chapter 4: Middle Heaven was originally planned to launch with the game, but it got pushed back to post-launch content. We're still working on it and hope to release it soon — thanks for your patience.</p>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- DOWNLOADS -->
+    <section id="downloads">
+        <div class="container">
+            <h2>Downloads &amp; platforms</h2>
+            <p class="section-intro">Where to get Hell Jump and how to try it first.</p>
+            <div class="faq-list">
+
+                <details class="faq-item">
+                    <summary>Which platforms is Hell Jump available on?</summary>
+                    <div class="faq-answer">
+                        <ul>
+                            <li><strong>Windows</strong> — Microsoft Store, itch.io and Game Jolt</li>
+                            <li><strong>Linux</strong> — Snap Store, itch.io and Game Jolt</li>
+                            <li><strong>Android</strong> — itch.io and Game Jolt</li>
+                            <li><strong>Browser</strong> — HTML5 demo only</li>
+                        </ul>
+                        <p>See the <a href="index.html#download">download section</a> for links.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can I play without installing anything?</summary>
+                    <div class="faq-answer">
+                        <p>Yes — <a href="demo.html">play the demo in your browser</a>. The demo is HTML5 and free, but it isn't the full game.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How do I know which version I have?</summary>
+                    <div class="faq-answer">
+                        <p>Check the left side of the screen — it shows your version number. An online update checker was added in v1.05.0, so newer builds can tell you when an update is available. You can also compare against the <a href="index.html#changelog">changelog</a>.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Where do I report a bug or request a feature?</summary>
+                    <div class="faq-answer">
+                        <p>Hell Jump's code is public on <a href="https://github.com/PurpleController/hell-jump" target="_blank" rel="noopener">GitHub</a>. You can open an issue there, or contact us <a href="https://purplecontroller.80hdnet.work/#contact">by email</a>.</p>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TECHNICAL & PRIVACY -->
+    <section id="technical">
+        <div class="container">
+            <h2>Technical &amp; privacy</h2>
+            <p class="section-intro">Settings, ads and data.</p>
+            <div class="faq-list">
+
+                <details class="faq-item">
+                    <summary>Does Hell Jump have ads?</summary>
+                    <div class="faq-answer">
+                        <p>Yes — since Hell Jump is a free game, ads help us cover the costs. Android builds have been ad-free since v1.05.0. For details on what data ads and the game use, read the <a href="../helljumpprivacypolicy.html">Hell Jump Privacy Policy</a>.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>I corrupted my save data.</summary>
+                    <div class="faq-answer">
+                        <p>If you backed up your save, restore it. Otherwise you'll need to reset the game:</p>
+                        <ul>
+                            <li><strong>If the game still starts:</strong> open Settings and select "Reset Progress".</li>
+                            <li><strong>Windows:</strong> delete <code>C:\Users\[user]\AppData\Roaming\Godot\app_userdata\Hell Jump</code>.</li>
+                            <li><strong>Linux:</strong> delete <code>~/.local/share/godot/app_userdata/Hell Jump</code>.</li>
+                            <li><strong>Android:</strong> open Settings → Apps → Hell Jump → Storage, then clear its data.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can I look at or contribute to the source code?</summary>
+                    <div class="faq-answer">
+                        <p>Yes. The source is available on <a href="https://github.com/PurpleController/hell-jump" target="_blank" rel="noopener">GitHub</a> under a source-available licence — check the repository for the exact terms.</p>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- STILL STUCK -->
+    <section id="help">
+        <div class="container">
+            <div class="help-card">
+                <h2>Still have questions?</h2>
+                <p>If your question isn't here, contact us by email or open an issue on GitHub — we'll do our best to help.</p>
+                <a href="https://github.com/PurpleController/hell-jump/issues" target="_blank" rel="noopener" class="btn">Ask on GitHub</a>
+                <a href="https://purplecontroller.80hdnet.work/#contact" class="btn btn-outline">Contact us</a>
+                <a href="index.html" class="btn btn-outline">Back to Hell Jump</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 <a href="https://purplecontroller.80hdnet.work/">Purple Controller</a>. Licenced under GNU 3.0 licence.</p>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const btn = document.querySelector('.hamburger-btn');
+            const nav = document.getElementById('mobile-nav');
+            btn.classList.toggle('active');
+            nav.classList.toggle('active');
+            btn.setAttribute('aria-expanded', nav.classList.contains('active'));
+        }
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('#mobile-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (document.getElementById('mobile-nav').classList.contains('active')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
+        // Close on Escape, on outside clicks, and when returning to the desktop layout
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && document.getElementById('mobile-nav').classList.contains('active')) {
+                toggleMobileMenu();
+                document.querySelector('.hamburger-btn').focus();
+            }
+        });
+
+        document.addEventListener('click', event => {
+            if (!event.target.closest('header') && document.getElementById('mobile-nav').classList.contains('active')) {
+                toggleMobileMenu();
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 640 && document.getElementById('mobile-nav').classList.contains('active')) {
+                toggleMobileMenu();
+            }
+        });
+    </script>
+
+</body>
+</html>
