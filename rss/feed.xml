@@ -4,24 +4,82 @@
   <channel>
 
     <title>Purple Controller</title>
-    <link>https://purplecontroller.github.io/</link>
+    <link>https://purplecontroller.com/</link>
     <description>News and updates from Purple Controller.</description>
     <language>en</language>
     <lastBuildDate>Wed, 02 Sep 2026 00:00:00 GMT</lastBuildDate>
 
     <image>
-      <url>https://purplecontroller.github.io/images/Purple controller.png</url>
+      <url>https://purplecontroller.com/images/Purple controller.png</url>
       <title>Purple Controller</title>
-      <link>https://purplecontroller.github.io/</link>
+      <link>https://purplecontroller.com/</link>
     </image>
 
     <category>Games</category>
     <category>Game Development</category>
+<item>
+  <title>Hell Jump Chapter 4 Progress Update &amp; Server Update - November 2026</title>
+
+  <link>https://purplecontroller.com/helljump</link>
+
+  <description><![CDATA[
+    <p>
+      Hi everyone! Christmas is now almost here. So grab a jacket because it's cold (unless you're home or somewhere where it's warm)
+    </p>
+
+    <p>
+      Another month has passed, which means it's time for another Hell Jump development update! And also some server update. I'm writing this at the perfect time because I just got out of the hospital
+    </p>
+
+    <p>
+      <strong>Why is there a Microsoft Store version?</strong><br>
+      One day idk when I saw that Hell Jump was blocked on all Windows devices. It got unbanned for some reason so idk what happened but as a prevention I decided to release it to MS Store for 1$.
+    </p>
+    <p>
+      <strong>A new domain???</strong><br>
+      I bought yesterday a .com domain and made purplecontroller.com. The new support email is now support@purplecontroller.com
+    </p>
+
+    <p>
+      <strong>The bad news</strong><br>
+      Hell Jump Middle Heaven will be delayed from December to Q1 2027
+    </p>
+
+    <p>
+      Development has actually made some pretty good progress. We've been working on new bosses and expanding the content planned for Chapter 4.
+    </p>
+
+    <p>
+      When I started making Middle Heaven I thought it would be just the same as other chapters but as the other chapters got critique I decided to lock-in and make it more quality.
+    <p/>
+
+    <p>
+      Unfortunetly that slowed down the development and now we're here.
+    </p>
+
+    <p>
+      <strong>That's all for now!</strong><br>
+      Thank you to everyone who continues to play Hell Jump, support the project, report bugs, and follow its development. Every bit of support means a lot.
+    </p>
+
+    <p>
+      See you in the next month. Tschuss!
+    </p>
+
+    <a href="https://aramcz.is-a.dev/">- AramCZ</a>
+  ]]></description>
+
+      <pubDate>Sun, 01 Nov 2026 00:00:00 GMT</pubDate>
+
+      <guid isPermaLink="true">
+        https://purplecontroller.com/helljump#december-2026
+      </guid>
+    </item>
 
 <item>
   <title>Hell Jump Chapter 4 &amp; Update 2.0 Progress Update - November 2026</title>
 
-  <link>https://purplecontroller.github.io/helljump</link>
+  <link>https://purplecontroller.com/helljump</link>
 
   <description><![CDATA[
     <p>
@@ -99,7 +157,7 @@
     </p>
 
     <p>
-      See you in the next update. Cześć!
+      See you in the next month. Cześć!
     </p>
 
     <a href="https://aramcz.is-a.dev/">- AramCZ</a>
@@ -108,14 +166,14 @@
       <pubDate>Sun, 01 Nov 2026 00:00:00 GMT</pubDate>
 
       <guid isPermaLink="true">
-        https://purplecontroller.github.io/helljump#november-2026
+        https://purplecontroller.com/helljump#november-2026
       </guid>
     </item>
 
     <item>
       <title>Hell Jump Chapter 4 &amp; Update 2.0 Progress Update - October 2026</title>
 
-      <link>https://purplecontroller.github.io/helljump</link>
+      <link>https://purplecontroller.com/helljump</link>
 
       <description><![CDATA[
         <p>
@@ -180,14 +238,14 @@
       <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
 
       <guid isPermaLink="true">
-        https://purplecontroller.github.io/helljump#october-2026
+        https://purplecontroller.com/helljump#october-2026
       </guid>
     </item>
 
     <item>
       <title>Hell Jump Chapter 4 Progress Update - September 2026</title>
 
-      <link>https://purplecontroller.github.io/helljump</link>
+      <link>https://purplecontroller.com/helljump</link>
 
       <description><![CDATA[
         <p>
@@ -218,14 +276,14 @@
       <pubDate>Wed, 02 Sep 2026 00:00:00 GMT</pubDate>
 
       <guid isPermaLink="true">
-        https://purplecontroller.github.io/rss/images/end.png
+        https://purplecontroller.com/rss/images/end.png
       </guid>
     </item>
 
     <item>
       <title>Welcome to Purple Controller RSS Feed</title>
 
-      <link>https://purplecontroller.github.io/rss/feed.xml</link>
+      <link>https://purplecontroller.com/rss/feed.xml</link>
 
       <description><![CDATA[
         <p>
@@ -238,7 +296,7 @@
       <pubDate>Tue, 01 Sep 2026 00:00:00 GMT</pubDate>
 
       <guid isPermaLink="true">
-        https://purplecontroller.github.io/rss/feed.xml
+        https://purplecontroller.com/rss/feed.xml
       </guid>
     </item>
 

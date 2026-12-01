@@ -374,6 +374,70 @@
         .form-status.success { color: #16a34a; }
         .form-status.error   { color: #dc2626; }
 
+
+        /* Email guidelines popup */
+        .guidelines-btn {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font: inherit;
+            margin-bottom: 12px;
+        }
+
+        .guidelines-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .popup-overlay.active {
+            display: flex;
+        }
+
+        .guidelines-popup {
+            background: white;
+            color: var(--dark);
+            width: 100%;
+            max-width: 440px;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            position: relative;
+            text-align: left;
+        }
+
+        .guidelines-popup h3 {
+            margin-top: 0;
+        }
+
+        .guidelines-popup li {
+            margin-bottom: 10px;
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            border: none;
+            background: transparent;
+            font-size: 26px;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
         /* ── MOBILE ── */
         @media (max-width: 640px) {
             /* Header */
@@ -628,7 +692,7 @@
   
     <header>
         <div class="logo">
-            <a href="https://purplecontroller.80hdnet.work/" class="logo-link" aria-label="Go to main page">
+            <a href="https://purplecontroller.com/" class="logo-link" aria-label="Go to main page">
                 <img src="./images/Purple controller.png" alt="Purple Controller logo" width="32" height="32" style="vertical-align:middle; margin-right:8px;">
                 <strong>Purple Controller</strong>
             </a>
@@ -647,28 +711,43 @@
             <div class="nav-divider"></div>
             <div class="social-icons">
                 <!-- GitHub -->
-                <a href="https://github.com/PurpleController" target="_blank" rel="noopener" aria-label="GitHub">
+                <a href="https://github.com/PurpleController"
+                target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                         <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
                     </svg>
                 </a>
+
                 <!-- X / Twitter -->
-                <a href="https://x.com/PurplController" target="_blank" rel="noopener" aria-label="X (Twitter)">
+                <a href="https://x.com/PurplController"
+                target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
                     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                         <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
                     </svg>
                 </a>
+
                 <!-- YouTube -->
-                <a href="https://youtube.com/@PurpleControllerGames" target="_blank" rel="noopener" aria-label="YouTube">
+                <a href="https://youtube.com/@PurpleControllerGames"
+                target="_blank" rel="noopener noreferrer" aria-label="YouTube">
                     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                         <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
                     </svg>
-                    <!-- RSS -->
-                    <a href="https://purplecontroller.80hdnet.work/rss/" target="_blank" rel="noopener" aria-label="RSS">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M4 4a16 16 0 0 1 16 16h-3a13 13 0 0 0-13-13V4zm0 6a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7v-3zm2.5 7.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/>
-                        </svg>
-                    </a>
+                </a>
+
+                <!-- Bluesky -->
+                <a href="https://bsky.app/profile/purplecontroller.com"
+                target="_blank" rel="noopener noreferrer" aria-label="Bluesky">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5.2 3.5C8 5.6 11 9.8 12 12.1c1-2.3 4-6.5 6.8-8.6 2-1.5 5.2-2.7 5.2 1 0 .7-.4 5.8-.7 6.7-.9 3.1-4.1 3.9-7 3.4 5.1.9 6.4 3.9 3.6 6.9-5.3 5.7-7.6-1.4-8.2-3.1-.1-.3-.2-.5-.2-.5s-.1.2-.2.5c-.6 1.7-2.9 8.8-8.2 3.1-2.8-3-.5-6 3.6-6.9-2.9.5-6.1-.3-7-3.4C-.5 10.3-.9 5.2-.9 4.5c0-3.7 3.2-2.5 5.2-1z"/>
+                    </svg>
+                </a>
+
+                <!-- RSS -->
+                <a href="https://purplecontroller.com/rss/"
+                target="_blank" rel="noopener noreferrer" aria-label="RSS">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 4a16 16 0 0 1 16 16h-3a13 13 0 0 0-13-13V4zm0 6a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7v-3zm2.5 7.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/>
+                    </svg>
                 </a>
             </div>
         </nav>
@@ -680,13 +759,13 @@
     </section>
 
     <div class="container" id="games">
-        <h2>My games</h2>
+        <h2>Games</h2>
         <div class="grid">
             <div class="card">
                 <h3><img src="./images/HellJumpIcon.png" class="project-icon" alt="Hell Jump icon">Hell Jump</h3>
                 <p class="meta">Released</p>
                 <p>A hellish platformer.</p>
-                <a href="https://purplecontroller.80hdnet.work/helljump" class="btn" aria-label="Learn more">Learn More</a>
+                <a href="https://purplecontroller.com/helljump" class="btn" aria-label="Learn more">Learn More</a>
             </div>
             <div class="card">
                 <h3>Coming Sometimes</h3>
@@ -700,14 +779,15 @@
         <div class="container">
             <h2>About us</h2>
             <p>Learn more about the devs in Purple Controller.</p>
-            <a href="https://purplecontroller.80hdnet.work/about" class="btn">Learn more</a>
+            <a href="https://purplecontroller.com/about" class="btn">Learn more</a>
         </div>
     </section>
 
     <section class="contact-me" id="contact">
         <div class="container">
             <h2>Contact</h2>
-        <form id="contact-form">
+
+            <form id="contact-form">
 
             <label>
                 How should we call you?
@@ -724,10 +804,52 @@
                 <textarea name="message" rows="5" required></textarea>
             </label>
             <div class="g-recaptcha" data-sitekey="6LdF5yktAAAAAFj7fxYUWzpc5GYQQXg0kvBYV5A0"></div>
+            <button type="button"
+                    class="guidelines-btn"
+                    onclick="openGuidelines()"
+                    aria-haspopup="dialog">
+                Email Guidelines
+            </button>
+
             <button type="submit" class="btn" id="submit-btn">Send</button>
 
             <p class="form-status" id="form-status"></p>
         </form>
+        </div>
+
+        <div class="popup-overlay" id="guidelines-overlay"
+            onclick="if(event.target === this) closeGuidelines()">
+
+            <div class="guidelines-popup" role="dialog"
+                aria-modal="true" aria-labelledby="guidelines-title">
+
+                <button type="button" class="popup-close"
+                        onclick="closeGuidelines()" aria-label="Close">
+                    &times;
+                </button>
+
+                <h3 id="guidelines-title">Email Guidelines</h3>
+
+                <p>Before contacting Purple Controller, please keep these rules in mind:</p>
+
+            <ul>
+                <li>Never send passwords, payment information, or other sensitive personal information.</li>
+                <li>Do not include suspicious links or attachments.</li>
+                <li>Make sure your message is clear and relevant.</li>
+                <li>Use an email address you can access. Do not use temporary email addresses.</li>
+                <li>Do not send spam, advertisements, NSFW content, or inappropriate jokes.</li>
+                <li>Do not send irrelevant questions or questions already answered on our website.</li>
+                <li>Be respectful when communicating with the support team.</li>
+                <li>Do not submit the same request multiple times.</li>
+                <li>Check the <a href="https://purplecontroller.com/helljump/faq" aria-label="Learn more">FAQ</a> before sending</li>
+            </ul>
+
+                <p>We will ask you to verify your request by replying to our confirmation email.</p>
+
+                <button type="button" class="btn" onclick="closeGuidelines()">
+                    Got it
+                </button>
+            </div>
         </div>
     </section>
 
@@ -778,7 +900,7 @@
 
             try {
                 const result = await emailjs.sendForm(
-                    'service_ell4koi',
+                    'service_qgxb7j9',
                     'template_77h7shg',
                     form
                 );
@@ -797,6 +919,35 @@
             status.style.display = 'block';
             btn.disabled = false;
             btn.textContent = 'Send';
+        });
+
+        let previousFocus = null;
+
+        function openGuidelines() {
+            const overlay = document.getElementById('guidelines-overlay');
+            const popup = overlay.querySelector('.guidelines-popup');
+
+            previousFocus = document.activeElement;
+            overlay.classList.add('active');
+            popup.focus();
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeGuidelines() {
+            const overlay = document.getElementById('guidelines-overlay');
+
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+
+            if (previousFocus) {
+                previousFocus.focus();
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeGuidelines();
+            }
         });
     </script>
 
